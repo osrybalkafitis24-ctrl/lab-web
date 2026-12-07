@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота — Таблична верстка</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <table class="layout-table">
+        <tr>
+            <td colspan="3" class="block-1">Блок 1 — Шапка сайту</td>
+        </tr>
+        <tr>
+            <td class="block-5 col-side">Блок 5 — Ліва панель</td>
+            <td class="block-4 col-main">
+                <h1>Основи сучасної веб-верстки</h1>
+                <p>
+                    <b>HTML5</b> відповідає за структуру документа, тоді як
+                    <i>CSS3</i> забезпечує візуальне оформлення та
+                    <span class="highlight">адаптивність інтерфейсу</span>.
+                </p>
+                <p>
+                    Особливості табличної розмітки веб-сторінок:
+                </p>
+                <ul>
+                    <li>Чітка фіксація рядків та стовпців через теги таблиці;</li>
+                    <li>Об'єднання комірок за допомогою <b>colspan</b> та <b>rowspan</b>;</li>
+                    <li>Необхідність медіа-запитів для коректного відображення на смартфонах.</li>
+                </ul>
+                <div class="note-box">
+                    <i>Примітка:</i> наведіть курсор миші на будь-який блок сторінки,
+                    щоб перевірити <b>інтерактивну зміну стилів</b>.
+                </div>
+            </td>
+            <td class="block-2 col-side">Блок 2 — Права панель</td>
+        </tr>
+        <tr>
+            <td colspan="3" class="block-3">Блок 3 — Нижній колонтитул</td>
+        </tr>
+    </table>
+</body>
+</html>
