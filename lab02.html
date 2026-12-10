@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР2 — Портфоліо розробника</title>
+    <link rel="stylesheet" href="css/lab02.css">
+</head>
+<body class="page">
+    <div class="layout">
+        <header class="header">
+            <a class="header__logo" href="#">DevPortfolio</a>
+            <nav class="nav" aria-label="Головна навігація">
+                <ul class="nav__list">
+                    <li class="nav__item"><a class="nav__link" href="#projects">Проєкти</a></li>
+                    <li class="nav__item"><a class="nav__link" href="#stack">Технології</a></li>
+                    <li class="nav__item"><a class="nav__link" href="#about">Про мене</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <button class="button" type="button">Резюме</button>
+                <button class="button" type="button">Контакти</button>
+            </div>
+        </header>
+
+        <aside class="sidebar" aria-label="Розділи портфоліо">
+            <h2 class="sidebar__title">Розділи</h2>
+            <ul class="sidebar__list">
+                <li class="sidebar__item"><a class="sidebar__link" href="#web">Веб-додатки</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="#backend">Java / Backend</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="#devops">Linux та мережі</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="#databases">Бази даних SQL</a></li>
+            </ul>
+        </aside>
+
+        <main class="main" id="projects">
+            <h1 class="main__title">Вибрані проєкти</h1>
+            <div class="cards-grid">
+                <article class="card">
+                    <img class="card__image" src="https://picsum.photos/seed/p1/400/240" alt="Інтерфейс системи обліку задач">
+                    <div class="card__body">
+                        <h2 class="card__title">Трекер задач</h2>
+                        <p class="card__text">Веб-застосунок для планування спринтів із фільтрацією статусів.</p>
+                        <a class="card__link" href="#">Переглянути проєкт</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img class="card__image" src="https://picsum.photos/seed/p2/400/240" alt="Панель моніторингу серверів">
+                    <div class="card__body">
+                        <h2 class="card__title">Моніторинг вузлів</h2>
+                        <p class="card__text">Панель відстеження завантаження CPU та пам’яті Linux-серверів.</p>
+                        <a class="card__link" href="#">Переглянути проєкт</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img class="card__image" src="https://picsum.photos/seed/p3/400/240" alt="Каталог книжок REST API">
+                    <div class="card__body">
+                        <h2 class="card__title">REST API бібліотеки</h2>
+                        <p class="card__text">Серверна частина на Java Spring із базою даних PostgreSQL.</p>
+                        <a class="card__link" href="#">Переглянути проєкт</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img class="card__image" src="https://picsum.photos/seed/p4/400/240" alt="Калькулятор мережевих підмереж">
+                    <div class="card__body">
+                        <h2 class="card__title">IP-калькулятор</h2>
+                        <p class="card__text">Інструмент розрахунку масок підмереж та діапазонів адрес.</p>
+                        <a class="card__link" href="#">Переглянути проєкт</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img class="card__image" src="https://picsum.photos/seed/p5/400/240" alt="Адаптивний лендинг курсу">
+                    <div class="card__body">
+                        <h2 class="card__title">Освітній портал</h2>
+                        <p class="card__text">Адаптивний інтерфейс розкладу занять із темною темою.</p>
+                        <a class="card__link" href="#">Переглянути проєкт</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img class="card__image" src="https://picsum.photos/seed/p6/400/240" alt="Утиліта резервного копіювання">
+                    <div class="card__body">
+                        <h2 class="card__title">Скрипт бекапів</h2>
+                        <p class="card__text">Автоматичне архівування конфігурацій та журналів за розкладом.</p>
+                        <a class="card__link" href="#">Переглянути проєкт</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img class="card__image" src="https://picsum.photos/seed/p7/400/240" alt="Чат-бот підтримки">
+                    <div class="card__body">
+                        <h2 class="card__title">Бот сповіщень</h2>
+                        <p class="card__text">Миттєві алерти про стан сервісів у месенджер адміністратора.</p>
+                        <a class="card__link" href="#">Переглянути проєкт</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img class="card__image" src="https://picsum.photos/seed/p8/400/240" alt="Аналітика витрат">
+                    <div class="card__body">
+                        <h2 class="card__title">Фінансовий дашборд</h2>
+                        <p class="card__text">Візуалізація категорій бюджету з експортом звітів у CSV.</p>
+                        <a class="card__link" href="#">Переглянути проєкт</a>
+                    </div>
+                </article>
+            </div>
+        </main>
+
+        <footer class="footer">
+            © 2026 Портфоліо розробника — Лабораторна робота № 2
+        </footer>
+    </div>
+</body>
+</html>
