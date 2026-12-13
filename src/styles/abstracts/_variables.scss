@@ -1,0 +1,33 @@
+// Палітра, розміри, типографіка та точки перелому
+$color-bg: #f4f6f9;
+$color-surface: #ffffff;
+$color-header-bg: #1e293b;
+$color-header-text: #f8fafc;
+$color-text: #111827;
+$color-text-muted: #4b5563;
+$color-accent: #1d4ed8;
+$color-accent-text: #ffffff;
+$color-secondary-bg: #e5e7eb;
+$color-secondary-text: #111827;
+$color-danger: #b91c1c;
+$color-danger-text: #ffffff;
+$color-border: #d1d5db;
+$color-input-bg: #ffffff;
+
+$space-2xs: 0.25rem;
+$space-xs: 0.5rem;
+$space-sm: 0.75rem;
+$space-md: 1rem;
+$space-lg: 1.5rem;
+
+$radius-sm: 0.375rem;
+$radius-md: 0.75rem;
+$sidebar-width: 17.5rem;
+$container-max: 75rem;
+$card-min-width: 17rem;
+
+$font-base: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-mono: 'Courier New', Courier, monospace;
+
+$bp-tablet: 48em; // 768px
+$bp-desktop: 75em; // 1200px

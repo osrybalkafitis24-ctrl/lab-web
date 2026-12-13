@@ -18,7 +18,7 @@ export default defineConfig({
     port: 5173,
     open: '/api.html',
     proxy: {
-      '/api': {
+      '/api/': {
         target: 'https://api.open-meteo.com',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ''),

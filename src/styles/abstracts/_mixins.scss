@@ -1,0 +1,21 @@
+@use 'sass:math';
+
+// Власна функція переведення пікселів у rem відносно базових 16px
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+// Домішка медіа-запиту (mobile-first)
+@mixin respond-from($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+// Домішка для доступної рамки фокусу
+@mixin focus-ring($color) {
+  &:focus-visible {
+    outline: 3px solid $color;
+    outline-offset: 2px;
+  }
+}
