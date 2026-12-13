@@ -1,12 +1,45 @@
-// Мережевий модуль: Fetch API, HttpError, retry для ідемпотентних методів, Open-Meteo та CORS
+// Типізований мережевий модуль: HttpError, Result<T, E>, requestJson<T> із захисником типу, Open-Meteo та CORS
 
-const IDEMPOTENT_METHODS = new Set(['GET', 'HEAD', 'PUT', 'DELETE', 'OPTIONS']);
+import {
+  isGeocodingResponse,
+  isJsonPlaceholderPost,
+  isRecord,
+  isWeatherForecastResponse,
+  type GeocodingResponse,
+  type JsonPlaceholderPost,
+  type WeatherForecastResponse,
+} from '@/types/weather.ts';
 
-export const WEATHER_API_URL =
+export type HttpMethod = 'GET' | 'HEAD' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'OPTIONS';
+export type TypeGuard<T> = (value: unknown) => value is T;
+
+export type Result<T, E extends Error = Error> =
+  | { readonly ok: true; readonly value: T }
+  | { readonly ok: false; readonly error: E };
+
+export interface RequestOptions {
+  readonly method?: HttpMethod;
+  readonly body?: unknown;
+  readonly signal?: AbortSignal | null;
+  readonly headers?: Record<string, string>;
+}
+
+const IDEMPOTENT_METHODS: ReadonlySet<HttpMethod> = new Set([
+  'GET',
+  'HEAD',
+  'PUT',
+  'DELETE',
+  'OPTIONS',
+]);
+
+export const WEATHER_API_URL: string =
   import.meta.env.VITE_API_URL || 'https://api.open-meteo.com/v1/forecast';
 
 export class HttpError extends Error {
-  constructor(status, message, details = null) {
+  public readonly status: number;
+  public readonly details: unknown;
+
+  constructor(status: number, message: string, details: unknown = null) {
     super(message);
     this.name = 'HttpError';
     this.status = status;
@@ -14,41 +47,46 @@ export class HttpError extends Error {
   }
 }
 
-export async function request(
-  url,
-  { method = 'GET', body = null, signal = null, headers = {} } = {},
-) {
-  const normalizedMethod = method.toUpperCase();
-  const finalHeaders = {
+export function ok<T>(value: T): Result<T, never> {
+  return { ok: true, value };
+}
+
+export function fail<E extends Error>(error: E): Result<never, E> {
+  return { ok: false, error };
+}
+
+async function requestRawJson(url: string, options: RequestOptions = {}): Promise<unknown> {
+  const method: HttpMethod = options.method ?? 'GET';
+  const finalHeaders: Record<string, string> = {
     Accept: 'application/json',
-    ...headers,
+    ...options.headers,
   };
 
-  const fetchOptions = {
-    method: normalizedMethod,
+  const fetchOptions: RequestInit = {
+    method,
     headers: finalHeaders,
   };
 
-  if (signal) {
-    fetchOptions.signal = signal;
+  if (options.signal) {
+    fetchOptions.signal = options.signal;
   }
 
-  if (body !== null && body !== undefined) {
+  if (options.body !== null && options.body !== undefined) {
     finalHeaders['Content-Type'] = 'application/json';
-    fetchOptions.body = JSON.stringify(body);
+    fetchOptions.body = JSON.stringify(options.body);
   }
 
   const response = await fetch(url, fetchOptions);
 
-  let data = null;
+  let data: unknown = null;
   const rawText = await response.text();
   if (rawText) {
     try {
-      data = JSON.parse(rawText);
-    } catch (parseError) {
+      data = JSON.parse(rawText) as unknown;
+    } catch (parseError: unknown) {
       throw new HttpError(
         response.status,
-        `Некоректний JSON у відповіді сервера (HTTP ${response.status})`,
+        `Некоректний JSON у відповіді сервера (HTTP ${String(response.status)})`,
         parseError,
       );
     }
@@ -56,19 +94,39 @@ export async function request(
 
   if (!response.ok) {
     const reason =
-      data && typeof data.reason === 'string'
-        ? data.reason
+      isRecord(data) && typeof data['reason'] === 'string'
+        ? data['reason']
         : response.statusText || 'Помилка сервера';
-    throw new HttpError(response.status, `HTTP ${response.status}: ${reason}`, data);
+    throw new HttpError(response.status, `HTTP ${String(response.status)}: ${reason}`, data);
   }
 
   return data;
 }
 
-function sleep(ms, signal) {
+export async function requestJson<T>(
+  url: string,
+  guard: TypeGuard<T>,
+  options: RequestOptions = {},
+): Promise<T> {
+  const raw = await requestRawJson(url, options);
+  if (!guard(raw)) {
+    throw new HttpError(502, 'Неочікувана структура JSON-відповіді сервера', raw);
+  }
+  return raw;
+}
+
+function toAbortError(signal: AbortSignal): Error {
+  const reason: unknown = signal.reason;
+  if (reason instanceof Error) {
+    return reason;
+  }
+  return new DOMException('Запит скасовано', 'AbortError');
+}
+
+function sleep(ms: number, signal?: AbortSignal | null): Promise<void> {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
-      reject(signal.reason);
+      reject(toAbortError(signal));
       return;
     }
     const timer = setTimeout(resolve, ms);
@@ -76,26 +134,31 @@ function sleep(ms, signal) {
       'abort',
       () => {
         clearTimeout(timer);
-        reject(signal.reason);
+        reject(toAbortError(signal));
       },
       { once: true },
     );
   });
 }
 
-export async function requestWithRetry(url, options = {}, maxAttempts = 3) {
-  const method = (options.method || 'GET').toUpperCase();
-  const canRetry = IDEMPOTENT_METHODS.has(method);
-  const attempts = canRetry ? maxAttempts : 1;
+export async function requestWithRetry<T>(
+  url: string,
+  guard: TypeGuard<T>,
+  options: RequestOptions = {},
+  maxAttempts: number = 3,
+): Promise<T> {
+  const method: HttpMethod = options.method ?? 'GET';
+  const attempts = IDEMPOTENT_METHODS.has(method) ? maxAttempts : 1;
 
-  let lastError = null;
+  let lastError: unknown = new Error('Невідома помилка запиту');
   for (let attempt = 1; attempt <= attempts; attempt++) {
     try {
-      return await request(url, options);
-    } catch (error) {
+      return await requestJson(url, guard, options);
+    } catch (error: unknown) {
       lastError = error;
 
-      const isAbortOrTimeout = error.name === 'AbortError' || error.name === 'TimeoutError';
+      const isAbortOrTimeout =
+        error instanceof Error && (error.name === 'AbortError' || error.name === 'TimeoutError');
       const isClientError =
         error instanceof HttpError &&
         error.status >= 400 &&
@@ -111,20 +174,29 @@ export async function requestWithRetry(url, options = {}, maxAttempts = 3) {
     }
   }
 
-  throw lastError;
+  throw lastError instanceof Error ? lastError : new Error(String(lastError));
 }
 
-export function searchCity(query, signal) {
+export function searchCity(query: string, signal?: AbortSignal): Promise<GeocodingResponse> {
   const params = new URLSearchParams({
     name: query,
     count: '5',
     language: 'uk',
     format: 'json',
   });
-  return requestWithRetry(`https://geocoding-api.open-meteo.com/v1/search?${params}`, { signal });
+  const options: RequestOptions = signal ? { signal } : {};
+  return requestWithRetry(
+    `https://geocoding-api.open-meteo.com/v1/search?${params.toString()}`,
+    isGeocodingResponse,
+    options,
+  );
 }
 
-export function fetchWeather(lat, lon, signal) {
+export function fetchWeather(
+  lat: number,
+  lon: number,
+  signal?: AbortSignal,
+): Promise<WeatherForecastResponse> {
   const params = new URLSearchParams({
     latitude: String(lat),
     longitude: String(lon),
@@ -134,37 +206,65 @@ export function fetchWeather(lat, lon, signal) {
     forecast_days: '5',
     timezone: 'auto',
   });
-  return requestWithRetry(`${WEATHER_API_URL}?${params}`, { signal });
+  const options: RequestOptions = signal ? { signal } : {};
+  return requestWithRetry(
+    `${WEATHER_API_URL}?${params.toString()}`,
+    isWeatherForecastResponse,
+    options,
+  );
 }
 
-export function fetchBrokenWeather(signal) {
+export function fetchBrokenWeather(signal?: AbortSignal): Promise<WeatherForecastResponse> {
   return fetchWeather(200, 32.06, signal);
 }
 
-export async function corsSimpleGet() {
-  const response = await fetch('https://jsonplaceholder.typicode.com/posts/1');
-  if (!response.ok) {
-    throw new HttpError(response.status, `HTTP ${response.status}`);
+export interface CorsPostResult {
+  readonly status: number;
+  readonly data: JsonPlaceholderPost;
+}
+
+export async function corsSimpleGet(): Promise<Result<CorsPostResult, HttpError>> {
+  try {
+    const response = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+    if (!response.ok) {
+      return fail(new HttpError(response.status, `HTTP ${String(response.status)}`));
+    }
+    const raw: unknown = await response.json();
+    if (!isJsonPlaceholderPost(raw)) {
+      return fail(new HttpError(502, 'Неочікувана структура відповіді /posts/1', raw));
+    }
+    return ok({ status: response.status, data: raw });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+    return fail(new HttpError(0, message, error));
   }
-  return {
-    status: response.status,
-    data: await response.json(),
-  };
 }
 
-export async function corsPreflightPost() {
-  const data = await request('https://jsonplaceholder.typicode.com/posts', {
-    method: 'POST',
-    body: {
-      title: 'Перевірка CORS preflight (ЛР5)',
-      body: 'Надсилання JSON із Content-Type: application/json викликає попередній запит OPTIONS.',
-      userId: 1,
-    },
-  });
-  return { status: 201, data };
+export async function corsPreflightPost(): Promise<Result<CorsPostResult, HttpError>> {
+  try {
+    const data = await requestJson(
+      'https://jsonplaceholder.typicode.com/posts',
+      isJsonPlaceholderPost,
+      {
+        method: 'POST',
+        body: {
+          title: 'Перевірка CORS preflight (ЛР6 TypeScript)',
+          body: 'Надсилання JSON із Content-Type: application/json викликає попередній запит OPTIONS.',
+          userId: 1,
+        },
+      },
+    );
+    return ok({ status: 201, data });
+  } catch (error: unknown) {
+    if (error instanceof HttpError) {
+      return fail(error);
+    }
+    const message = error instanceof Error ? error.message : String(error);
+    return fail(new HttpError(0, message, error));
+  }
 }
 
-export async function corsBlockedRequest() {
+export async function corsBlockedRequest(): Promise<string> {
   const response = await fetch('https://example.com/');
   return response.text();
 }

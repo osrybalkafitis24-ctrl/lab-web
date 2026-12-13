@@ -1,8 +1,9 @@
-// Точка входу 1 (src/index.html): демонстрація псевдоніма @, змінних оточення та спільного чанка utils.js
+// Точка входу 1 (src/index.html): демонстрація TypeScript 6.0, strictImportMetaEnv і спільного чанка utils.ts
 
-import { CACHE_KEY, readFreshCache } from '@/js/utils.js';
+import { isWeatherPayload } from '@/types/weather.ts';
+import { CACHE_KEY, readFreshCache } from '@/js/utils.ts';
 
-function initHomePage() {
+function initHomePage(): void {
   const modeEl = document.getElementById('home-env-mode');
   const apiEl = document.getElementById('home-env-api');
   const cityEl = document.getElementById('home-cached-city');
@@ -16,8 +17,8 @@ function initHomePage() {
   }
 
   if (cityEl) {
-    const cached = readFreshCache(CACHE_KEY);
-    cityEl.textContent = cached?.data?.city?.name || 'ще немає';
+    const cached = readFreshCache(CACHE_KEY, isWeatherPayload);
+    cityEl.textContent = cached ? cached.data.city.name : 'ще немає';
   }
 }
 
