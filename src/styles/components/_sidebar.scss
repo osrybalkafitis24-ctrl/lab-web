@@ -1,0 +1,85 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-lg;
+  padding: v.$space-lg;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-md;
+  align-self: start;
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-sm;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: m.rem(18);
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-sm;
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-2xs;
+  }
+
+  &__label {
+    font-size: m.rem(14);
+    font-weight: 600;
+  }
+
+  &__input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: v.$space-xs v.$space-sm;
+    font-family: v.$font-base;
+    font-size: m.rem(14);
+    color: var(--color-text);
+    background-color: var(--color-input-bg);
+    border: 1px solid var(--color-border);
+    border-radius: v.$radius-sm;
+
+    @include m.focus-ring(var(--color-accent));
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-2xs;
+  padding: v.$space-sm;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-sm;
+  font-size: m.rem(13);
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    gap: v.$space-xs;
+    margin: 0;
+  }
+
+  &__value {
+    font-weight: 700;
+    text-align: right;
+    word-break: break-all;
+  }
+}
