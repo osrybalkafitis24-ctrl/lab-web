@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР3 — Дослідження строгого режиму</title>
+    <link rel="stylesheet" href="css/lab02.css">
+    <script src="js/strict-off.js" defer></script>
+    <script src="js/strict-on.js" defer></script>
+</head>
+<body class="page">
+    <div class="layout">
+        <header class="header">
+            <a class="header__logo" href="index.html">Записник контактів</a>
+            <nav class="nav" aria-label="Головна навігація">
+                <ul class="nav__list">
+                    <li class="nav__item"><a class="nav__link" href="index.html">Контакти (ЛР3)</a></li>
+                    <li class="nav__item"><a class="nav__link" href="tasks.html">Задачі JS</a></li>
+                    <li class="nav__item"><a class="nav__link nav__link--active" href="strict.html">Строгий режим</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <a class="button" href="index.html">До застосунку</a>
+            </div>
+        </header>
+
+        <aside class="sidebar">
+            <h2 class="sidebar__title">Підключені сценарії</h2>
+            <ul class="sidebar__list">
+                <li class="sidebar__item"><span class="sidebar__link">js/strict-off.js (без директиви)</span></li>
+                <li class="sidebar__item"><span class="sidebar__link">js/strict-on.js ("use strict";)</span></li>
+            </ul>
+        </aside>
+
+        <main class="main">
+            <h1 class="main__title">Порівняння строгого та нестрогого режимів JavaScript</h1>
+            <section class="info-panel">
+                <p class="card__text">
+                    Детальний журнал виконання виведено в консоль браузера (<strong>F12 → Console</strong>), а також продубльовано нижче для зручності перевірки.
+                </p>
+                <h2 class="sidebar__title">Нестрогий режим (strict-off.js)</h2>
+                <ul class="log-list" id="strict-off-log"></ul>
+                <h2 class="sidebar__title">Строгий режим (strict-on.js)</h2>
+                <ul class="log-list" id="strict-on-log"></ul>
+            </section>
+        </main>
+
+        <footer class="footer">
+            © 2026 Лабораторна робота № 3 — Дослідження "use strict"
+        </footer>
+    </div>
+</body>
+</html>

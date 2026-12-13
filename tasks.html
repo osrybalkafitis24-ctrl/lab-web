@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР3 — Власні реалізації методів JS</title>
+    <link rel="stylesheet" href="css/lab02.css">
+    <script src="js/tasks/map.js" defer></script>
+    <script src="js/tasks/filter.js" defer></script>
+    <script src="js/tasks/reduce.js" defer></script>
+    <script src="js/tasks/find.js" defer></script>
+    <script src="js/tasks/flat.js" defer></script>
+    <script src="js/tasks/deepClone.js" defer></script>
+    <script src="js/tasks/debounce.js" defer></script>
+</head>
+<body class="page">
+    <div class="layout">
+        <header class="header">
+            <a class="header__logo" href="index.html">Записник контактів</a>
+            <nav class="nav" aria-label="Головна навігація">
+                <ul class="nav__list">
+                    <li class="nav__item"><a class="nav__link" href="index.html">Контакти (ЛР3)</a></li>
+                    <li class="nav__item"><a class="nav__link nav__link--active" href="tasks.html">Задачі JS</a></li>
+                    <li class="nav__item"><a class="nav__link" href="strict.html">Строгий режим</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <a class="button" href="index.html">До застосунку</a>
+            </div>
+        </header>
+
+        <aside class="sidebar">
+            <h2 class="sidebar__title">Підключені задачі</h2>
+            <ul class="sidebar__list">
+                <li class="sidebar__item"><span class="sidebar__link">js/tasks/map.js</span></li>
+                <li class="sidebar__item"><span class="sidebar__link">js/tasks/filter.js</span></li>
+                <li class="sidebar__item"><span class="sidebar__link">js/tasks/reduce.js</span></li>
+                <li class="sidebar__item"><span class="sidebar__link">js/tasks/find.js</span></li>
+                <li class="sidebar__item"><span class="sidebar__link">js/tasks/flat.js</span></li>
+                <li class="sidebar__item"><span class="sidebar__link">js/tasks/deepClone.js</span></li>
+                <li class="sidebar__item"><span class="sidebar__link">js/tasks/debounce.js</span></li>
+            </ul>
+        </aside>
+
+        <main class="main">
+            <h1 class="main__title">Перевірка власних реалізацій вбудованих можливостей JS</h1>
+            <section class="info-panel">
+                <p class="card__text">
+                    Відкрийте інструменти розробника браузера (<strong>F12 → Console</strong>), щоб переконатися у відсутності помилок та повідомлень <code>Assertion failed</code> від <code>console.assert</code>.
+                </p>
+                <p class="card__text">
+                    Усі 7 сценаріїв підключено класичним способом з атрибутом <code>defer</code>, обгорнуто в IIFE у строгому режимі та виконано без зміни вхідних даних.
+                </p>
+            </section>
+        </main>
+
+        <footer class="footer">
+            © 2026 Лабораторна робота № 3 — Перевірка задач (console.assert)
+        </footer>
+    </div>
+</body>
+</html>

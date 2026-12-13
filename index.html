@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР3 — Записник контактів</title>
+    <link rel="stylesheet" href="css/lab02.css">
+    <script src="js/storage.js" defer></script>
+    <script src="js/render.js" defer></script>
+    <script src="js/events.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body class="page">
+    <div class="layout">
+        <header class="header">
+            <a class="header__logo" href="index.html">Записник контактів</a>
+            <nav class="nav" aria-label="Головна навігація">
+                <ul class="nav__list">
+                    <li class="nav__item"><a class="nav__link nav__link--active" href="index.html">Контакти (ЛР3)</a></li>
+                    <li class="nav__item"><a class="nav__link" href="tasks.html">Задачі JS</a></li>
+                    <li class="nav__item"><a class="nav__link" href="strict.html">Строгий режим</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <button class="button button--secondary" type="button" id="seed-demo-btn">Додати приклади</button>
+                <button class="button button--danger" type="button" id="clear-storage-btn">Очистити сховище</button>
+            </div>
+        </header>
+
+        <aside class="sidebar" aria-label="Додавання контакту та статистика">
+            <section class="sidebar__section">
+                <h2 class="sidebar__title">Новий контакт</h2>
+                <form class="form" id="contact-form" novalidate>
+                    <div class="form__group">
+                        <label class="form__label" for="contact-lastname">Прізвище та ім’я *</label>
+                        <input
+                            class="form__input"
+                            id="contact-lastname"
+                            name="lastName"
+                            type="text"
+                            required
+                            minlength="2"
+                            placeholder="Наприклад, Коваленко Іван"
+                            aria-invalid="false"
+                            aria-describedby="lastname-error"
+                        >
+                        <p class="form__error" id="lastname-error" role="alert"></p>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="contact-phone">Телефон *</label>
+                        <input
+                            class="form__input"
+                            id="contact-phone"
+                            name="phone"
+                            type="tel"
+                            required
+                            placeholder="+380 67 123 45 67"
+                            aria-invalid="false"
+                            aria-describedby="phone-error"
+                        >
+                        <p class="form__error" id="phone-error" role="alert"></p>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="contact-email">Електронна пошта *</label>
+                        <input
+                            class="form__input"
+                            id="contact-email"
+                            name="email"
+                            type="email"
+                            required
+                            placeholder="ivan.kovalenko@example.com"
+                            aria-invalid="false"
+                            aria-describedby="email-error"
+                        >
+                        <p class="form__error" id="email-error" role="alert"></p>
+                    </div>
+
+                    <button class="button" type="submit">Додати контакт</button>
+                </form>
+            </section>
+
+            <section class="sidebar__section">
+                <h2 class="sidebar__title">Підсумки</h2>
+                <div class="stats" aria-live="polite">
+                    <p class="stats__row">
+                        <span>Усього контактів:</span>
+                        <span class="stats__value" id="stat-total">0</span>
+                    </p>
+                    <p class="stats__row">
+                        <span>Відібрано за фільтром:</span>
+                        <span class="stats__value" id="stat-visible">0</span>
+                    </p>
+                    <p class="stats__row">
+                        <span>Обраних контактів:</span>
+                        <span class="stats__value" id="stat-favorites">0</span>
+                    </p>
+                </div>
+            </section>
+        </aside>
+
+        <main class="main">
+            <h1 class="main__title">Список контактів</h1>
+
+            <section class="toolbar" aria-label="Пошук, фільтрація та сортування">
+                <div class="form__group">
+                    <label class="form__label" for="search-input">Пошук за прізвищем (debounce)</label>
+                    <input
+                        class="form__input"
+                        id="search-input"
+                        type="search"
+                        placeholder="Введіть прізвище..."
+                    >
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="filter-select">Стан контакту</label>
+                    <select class="form__select" id="filter-select">
+                        <option value="all">Усі контакти</option>
+                        <option value="favorite">Лише обрані</option>
+                        <option value="regular">Лише звичайні</option>
+                    </select>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="sort-select">Упорядкування за абеткою</label>
+                    <select class="form__select" id="sort-select">
+                        <option value="asc">За абеткою (А → Я)</option>
+                        <option value="desc">У зворотному порядку (Я → А)</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="cards-grid" id="contacts-list" aria-label="Картки контактів"></section>
+        </main>
+
+        <footer class="footer">
+            © 2026 Записник контактів — Лабораторна робота № 3 (ЧДТУ, ФІТІС, ПЗ-2304)
+        </footer>
+    </div>
+</body>
+</html>
