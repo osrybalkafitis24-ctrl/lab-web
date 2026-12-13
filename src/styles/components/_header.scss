@@ -1,0 +1,128 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.header {
+  grid-area: header;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: v.$space-md;
+  padding: v.$space-md v.$space-lg;
+  background-color: var(--color-header-bg);
+  color: var(--color-header-text);
+
+  @include m.respond-from(v.$bp-tablet) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: v.$space-xs;
+    text-decoration: none;
+    color: var(--color-header-text);
+  }
+
+  &__logo-img {
+    width: m.rem(32);
+    height: m.rem(32);
+    flex-shrink: 0;
+  }
+
+  &__logo {
+    font-size: m.rem(20);
+    font-weight: 700;
+    color: var(--color-header-text);
+    text-decoration: none;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: v.$space-sm;
+  }
+}
+
+.nav {
+  &__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: v.$space-sm;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @include m.respond-from(v.$bp-tablet) {
+      flex-direction: row;
+    }
+  }
+
+  &__link {
+    display: inline-block;
+    padding: v.$space-xs v.$space-sm;
+    color: var(--color-header-text);
+    text-decoration: none;
+    border-radius: v.$radius-sm;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+
+    @include m.focus-ring(var(--color-accent));
+
+    &:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+    }
+
+    &--active {
+      text-decoration: underline;
+      font-weight: 700;
+    }
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: v.$space-xs v.$space-md;
+  font-family: v.$font-base;
+  font-size: m.rem(14);
+  font-weight: 600;
+  color: var(--color-accent-text);
+  background-color: var(--color-accent);
+  text-decoration: none;
+  border: none;
+  border-radius: v.$radius-sm;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+
+  @include m.focus-ring(var(--color-accent));
+
+  &:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &--secondary {
+    color: var(--color-secondary-text);
+    background-color: var(--color-secondary-bg);
+  }
+
+  &--danger {
+    color: var(--color-danger-text);
+    background-color: var(--color-danger);
+  }
+}
