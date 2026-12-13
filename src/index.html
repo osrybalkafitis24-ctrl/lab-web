@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ЛР5 — Багатосторінковий проєкт Vite 8 + Sass</title>
+    <link rel="stylesheet" href="./styles/main.scss" />
+    <script type="module" src="./js/home.js"></script>
+  </head>
+  <body class="page">
+    <div class="layout">
+      <header class="header">
+        <a class="header__brand" href="./index.html">
+          <img class="header__logo-img" src="./assets/weather-logo.svg" alt="Логотип погоди" />
+          <span class="header__logo">Web-програмування (ЛР5)</span>
+        </a>
+        <nav class="nav" aria-label="Головна навігація">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a class="nav__link nav__link--active" href="./index.html">Огляд проєкту</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="./api.html">Прогноз погоди (API)</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <a class="button" href="./api.html">Відкрити застосунок</a>
+        </div>
+      </header>
+
+      <aside class="sidebar" aria-label="Стан збірки Vite">
+        <section class="sidebar__section">
+          <h2 class="sidebar__title">Середовище Vite 8</h2>
+          <div class="stats">
+            <p class="stats__row">
+              <span>Режим:</span>
+              <span class="stats__value" id="home-env-mode">—</span>
+            </p>
+            <p class="stats__row">
+              <span>API URL:</span>
+              <span class="stats__value" id="home-env-api">—</span>
+            </p>
+            <p class="stats__row">
+              <span>Кешоване місто:</span>
+              <span class="stats__value" id="home-cached-city">—</span>
+            </p>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <h1 class="main__title">Багатосторінкова збірка Vite 8 та Sass (варіант 3)</h1>
+
+        <section class="cards-grid" aria-label="Складові лабораторної роботи">
+          <article class="card">
+            <div class="card__body">
+              <h2 class="card__title">Точка входу 1: index.html</h2>
+              <p class="card__text">
+                Оглядова сторінка проєкту, яка використовує спільний модуль утиліт
+                <code>utils.js</code> та модульні стилі <code>main.scss</code>. Під час збирання
+                Rolldown автоматично виносить спільний код в окремий чанк.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__body">
+              <h2 class="card__title">Точка входу 2: api.html</h2>
+              <p class="card__text">
+                Застосунок прогнозу погоди на базі Open-Meteo REST API з ЛР4, перенесений до теки
+                <code>src/</code> із підтримкою проксі <code>/api</code>, змінних оточення
+                <code>VITE_API_URL</code> та модульного Sass/SCSS.
+              </p>
+              <div class="actions-row">
+                <a class="button" href="./api.html">Перейти до прогнозу</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__body">
+              <h2 class="card__title">Якість коду та Git</h2>
+              <p class="card__text">
+                Налаштовано ESLint 10 (flat config), Prettier, <code>.nvmrc</code> (Node.js 26 LTS)
+                та командний процес із гілками <code>feature/scss</code> і <code>lab05</code>.
+              </p>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer">
+        © 2026 Лабораторна робота № 5 — Vite 8 Multi-Page + Sass/SCSS (ЧДТУ, ФІТІС, ПЗ-2304)
+      </footer>
+    </div>
+  </body>
+</html>
