@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ЛР5 — Багатосторінковий проєкт Vite 8 + Sass</title>
+    <title>ЛР6 — TypeScript 6.0 + Vite 8 + Sass</title>
     <link rel="stylesheet" href="./styles/main.scss" />
-    <script type="module" src="./js/home.js"></script>
+    <script type="module" src="./js/home.ts"></script>
   </head>
   <body class="page">
     <div class="layout">
       <header class="header">
         <a class="header__brand" href="./index.html">
           <img class="header__logo-img" src="./assets/weather-logo.svg" alt="Логотип погоди" />
-          <span class="header__logo">Web-програмування (ЛР5)</span>
+          <span class="header__logo">Web-програмування (ЛР6)</span>
         </a>
         <nav class="nav" aria-label="Головна навігація">
           <ul class="nav__list">
@@ -29,9 +29,9 @@
         </div>
       </header>
 
-      <aside class="sidebar" aria-label="Стан збірки Vite">
+      <aside class="sidebar" aria-label="Стан збірки Vite та TypeScript">
         <section class="sidebar__section">
-          <h2 class="sidebar__title">Середовище Vite 8</h2>
+          <h2 class="sidebar__title">Середовище Vite 8 + TS</h2>
           <div class="stats">
             <p class="stats__row">
               <span>Режим:</span>
@@ -50,27 +50,28 @@
       </aside>
 
       <main class="main">
-        <h1 class="main__title">Багатосторінкова збірка Vite 8 та Sass (варіант 3)</h1>
+        <h1 class="main__title">Переведення багатосторінкового Vite-проєкту на TypeScript 6.0</h1>
 
-        <section class="cards-grid" aria-label="Складові лабораторної роботи">
+        <section class="cards-grid" aria-label="Складові лабораторної роботи №6">
           <article class="card">
             <div class="card__body">
-              <h2 class="card__title">Точка входу 1: index.html</h2>
+              <h2 class="card__title">Сувора конфігурація TypeScript</h2>
               <p class="card__text">
-                Оглядова сторінка проєкту, яка використовує спільний модуль утиліт
-                <code>utils.js</code> та модульні стилі <code>main.scss</code>. Під час збирання
-                Rolldown автоматично виносить спільний код в окремий чанк.
+                Трифайлова конфігурація <code>tsconfig.json</code>, <code>tsconfig.app.json</code>
+                та <code>tsconfig.node.json</code> із <code>strict</code>,
+                <code>noUncheckedIndexedAccess</code>, <code>noImplicitOverride</code> та
+                <code>exactOptionalPropertyTypes</code>.
               </p>
             </div>
           </article>
 
           <article class="card">
             <div class="card__body">
-              <h2 class="card__title">Точка входу 2: api.html</h2>
+              <h2 class="card__title">Варіант 3: 5 станів + Page&lt;T&gt;</h2>
               <p class="card__text">
-                Застосунок прогнозу погоди на базі Open-Meteo REST API з ЛР4, перенесений до теки
-                <code>src/</code> із підтримкою проксі <code>/api</code>, змінних оточення
-                <code>VITE_API_URL</code> та модульного Sass/SCSS.
+                Дискриміноване об’єднання станів <code>idle | loading | ready | empty | error</code>
+                із перевіркою повноти <code>never</code> та узагальнена пагінація
+                <code>Page&lt;HourlyForecastItem&gt;</code>.
               </p>
               <div class="actions-row">
                 <a class="button" href="./api.html">Перейти до прогнозу</a>
@@ -80,10 +81,11 @@
 
           <article class="card">
             <div class="card__body">
-              <h2 class="card__title">Якість коду та Git</h2>
+              <h2 class="card__title">Захисники типу та лінтинг</h2>
               <p class="card__text">
-                Налаштовано ESLint 10 (flat config), Prettier, <code>.nvmrc</code> (Node.js 26 LTS)
-                та командний процес із гілками <code>feature/scss</code> і <code>lab05</code>.
+                Нульове використання <code>any</code>, перевірка JSON через <code>unknown</code> і
+                предикати <code>is</code>, а також ESLint 10 із
+                <code>typescript-eslint</code> 8 (<code>recommendedTypeChecked</code>).
               </p>
             </div>
           </article>
@@ -91,7 +93,7 @@
       </main>
 
       <footer class="footer">
-        © 2026 Лабораторна робота № 5 — Vite 8 Multi-Page + Sass/SCSS (ЧДТУ, ФІТІС, ПЗ-2304)
+        © 2026 Лабораторна робота № 6 — TypeScript 6.0 + Vite 8 + Sass (ЧДТУ, ФІТІС, ПЗ-2304)
       </footer>
     </div>
   </body>

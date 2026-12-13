@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ЛР5 — Прогноз погоди (Vite 8 + Sass + Open-Meteo)</title>
+    <title>ЛР6 — Прогноз погоди (TypeScript 6.0 + Vite 8 + Open-Meteo)</title>
     <link rel="stylesheet" href="./styles/main.scss" />
-    <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./js/app.ts"></script>
   </head>
   <body class="page">
     <div class="layout">
       <header class="header">
         <a class="header__brand" href="./api.html">
           <img class="header__logo-img" src="./assets/weather-logo.svg" alt="Логотип погоди" />
-          <span class="header__logo" id="app-brand-title">Прогноз погоди (ЛР5)</span>
+          <span class="header__logo" id="app-brand-title">Прогноз погоди (ЛР6)</span>
         </a>
         <nav class="nav" aria-label="Головна навігація">
           <ul class="nav__list">
@@ -64,13 +64,16 @@
         </section>
 
         <section class="sidebar__section">
-          <h2 class="sidebar__title">Перевірка станів</h2>
+          <h2 class="sidebar__title">Перевірка 5 станів UI</h2>
           <div class="form">
+            <button class="button button--secondary" type="button" id="test-idle-btn">
+              Тест стану очікування (idle)
+            </button>
             <button class="button button--secondary" type="button" id="test-empty-btn">
-              Тест порожнього результату
+              Тест порожнього результату (empty)
             </button>
             <button class="button button--danger" type="button" id="test-error-btn">
-              Тест помилки HTTP 400 (lat=200)
+              Тест помилки HTTP 400 (error)
             </button>
           </div>
         </section>
@@ -99,33 +102,39 @@
       </aside>
 
       <main class="main">
-        <h1 class="main__title">Прогноз погоди на основі Open-Meteo REST API</h1>
+        <h1 class="main__title">Прогноз погоди на основі Open-Meteo REST API (TypeScript)</h1>
 
-        <!-- 1. Стан завантаження -->
+        <!-- 1. Стан очікування (idle) -->
+        <section class="status-panel status-panel--empty" id="state-idle" role="status" hidden>
+          <h2 class="sidebar__title">Очікування запиту</h2>
+          <p class="card__text" id="idle-message"></p>
+        </section>
+
+        <!-- 2. Стан завантаження (loading) -->
         <section class="status-panel" id="state-loading" role="status" aria-live="polite" hidden>
           <div class="spinner" aria-hidden="true"></div>
           <p class="card__text" id="loading-text">Завантаження даних із Open-Meteo...</p>
         </section>
 
-        <!-- 2. Стан помилки -->
+        <!-- 3. Стан помилки (error) -->
         <section class="status-panel status-panel--error" id="state-error" role="alert" hidden>
           <h2 class="sidebar__title">Не вдалося отримати дані</h2>
           <p class="card__text" id="error-message"></p>
           <button class="button" type="button" id="retry-btn">Повторити</button>
         </section>
 
-        <!-- 3. Стан порожнього результату -->
+        <!-- 4. Стан порожнього результату (empty) -->
         <section class="status-panel status-panel--empty" id="state-empty" role="status" hidden>
           <h2 class="sidebar__title">Нічого не знайдено</h2>
           <p class="card__text" id="empty-message"></p>
         </section>
 
-        <!-- 4. Стан успіху -->
+        <!-- 5. Стан успіху (ready) -->
         <section class="weather-section" id="state-success" hidden>
           <article class="current-card" id="current-weather"></article>
 
           <div class="section-header">
-            <h2 class="section-header__title">Погодинний прогноз</h2>
+            <h2 class="section-header__title">Погодинний прогноз (Page&lt;HourlyForecastItem&gt;)</h2>
             <p class="section-header__meta" id="hourly-meta"></p>
           </div>
 
@@ -138,7 +147,7 @@
           </div>
         </section>
 
-        <!-- 5. Порівняння 3 міст -->
+        <!-- Порівняння 3 міст -->
         <section class="info-panel" aria-label="Порівняння кількох міст">
           <div class="section-header">
             <h2 class="section-header__title">
@@ -159,7 +168,7 @@
           <div class="cards-grid" id="compare-list"></div>
         </section>
 
-        <!-- 6. Лабораторія CORS -->
+        <!-- Лабораторія CORS -->
         <section class="info-panel" aria-label="Дослідження CORS">
           <div class="section-header">
             <h2 class="section-header__title">
@@ -182,7 +191,7 @@
       </main>
 
       <footer class="footer">
-        © 2026 Прогноз погоди — Лабораторна робота № 5 (ЧДТУ, ФІТІС, ПЗ-2304)
+        © 2026 Прогноз погоди — Лабораторна робота № 6 (ЧДТУ, ФІТІС, ПЗ-2304)
       </footer>
     </div>
   </body>
